@@ -28,6 +28,7 @@
                header("location:login.php");
             } else {
                $uid = $_SESSION["uid"];
+               // echo $uid;
                $result = $conn->query("SELECT *,c.quantity as cart_quantity from cart c INNER JOIN products p ON c.bid = p.id join product_name_price pnp on pnp.id=p.pnp where uid=$uid;");
                if ($result->num_rows == 0) {
                   ?>
@@ -92,6 +93,7 @@
                         href="index.php">
                         buy more bags
                      </a>
+
 
                      <form action="checkout.php" method="post">
 

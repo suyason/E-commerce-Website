@@ -18,15 +18,15 @@ if ($_SESSION["role"] !== "admin")
 </head>
 
 <body>
-<?php
-        include ("./components/adminNavbar.php");
-        ?>
+    <?php
+    include("./components/adminNavbar.php");
+    ?>
     <div class="px-32 py-10 space-y-5">
-        
+
         <div class="flex ">
             <?php
 
-            include ("./components/adminSidebar.php");
+            include("./components/adminSidebar.php");
             ?>
 
             <div class="overflow-x-auto border-2 w-full">
@@ -43,7 +43,7 @@ if ($_SESSION["role"] !== "admin")
                     </thead>
                     <tbody class="divide-y divide-gray-200">
                         <?php
-                        include ("config.php");
+                        include("config.php");
                         $result = $conn->query("SELECT * FROM products ps join product_name_price pnp on ps.pnp=pnp.id;");
                         while ($row = mysqli_fetch_assoc($result)) {
                             ?>
@@ -67,7 +67,8 @@ if ($_SESSION["role"] !== "admin")
                                                 <input type="text" name="name" hidden value="<?= $row["name"] ?>" />
                                                 <input type="number" name="price" hidden value="<?= $row["price"] ?>" />
                                                 <input type="text" name="brand" hidden value="<?= $row["brand"] ?>" />
-                                                <input type="number" name="quantity" hidden value="<?= $row["quantity"] ?>" />
+                                                <input type="number" name="quantity" hidden
+                                                    value="<?= $row["quantity"] ?>" />
 
 
                                                 <button class=" px-2 py-1 bg-green-500 text-white">edit</button>
@@ -77,6 +78,13 @@ if ($_SESSION["role"] !== "admin")
                                                 <input type="number" name="id" hidden value="<?= $row["id"] ?>" />
                                                 <button class="px-2 py-1 bg-red-500 text-white" type="submit" name="submit">
                                                     delete</button>
+                                            </form>
+
+                                            <form action="addToInventory.php" method="post">
+                                                <input type="number" name="id" hidden value="<?= $row["id"] ?>" />
+                                                <button class="px-2 py-1 bg-blue-500 text-white" type="submit"
+                                                    name="submit">
+                                                    add</button>
                                             </form>
                                         </div>
                                     </div>

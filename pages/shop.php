@@ -26,7 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["search"])) {
     $product_result = $conn->query($sql);
 
 } else {
-    $product_result = $conn->query("SELECT * FROM products ps join product_name_price pnp on ps.pnp=pnp.id where price <= 1000;");
+    $product_result = $conn->query("SELECT * FROM products ps inner join product_name_price pnp on ps.pnp=pnp.id where price <= 10000;");
 }
 ?>
 <!DOCTYPE html>
@@ -70,7 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["search"])) {
 
                     <div>
                         <label class="text-gray-500 font-bold"> Max Price </label>
-                        <input class="w-full border-2 rounded-lg px-2" name="price" type="number" value="1000" />
+                        <input class="w-full border-2 rounded-lg px-2" name="price" type="number" value="10000" />
 
                     </div>
                     <button type="submit" name="search"

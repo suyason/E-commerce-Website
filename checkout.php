@@ -10,10 +10,20 @@
 
     $order_id = mysqli_insert_id($conn);
 
-    $result = $conn->query("SELECT *,cart.quantity as cart_quantity from cart INNER JOIN products ON cart.bid=products.id;");
+    echo "Order Id:".$order_id;
+    $uid = $_SESSION["uid"];
+    $result = $conn->query("SELECT 
+    *, 
+    cart.quantity AS cart_quantity 
+FROM cart 
+INNER JOIN products 
+    ON cart.bid = products.id 
+WHERE cart.uid = $uid
+");
 
     while( $row = $result->fetch_assoc()) {
         $bid = $row["bid"];
+        echo "bid:".$bid. "<br/>";
         $quantity = $row["cart_quantity"];
         $stock_quantity = $row["quantity"];
         if($quantity>$stock_quantity)  {
@@ -24,10 +34,11 @@
 
 
         $new_quantity = $stock_quantity-$quantity;
-        $conn->query("UPDATE products set quantity=$new_quantity where id=$bid");
+        $conn->query("UPDATE products set quantity=$new_quantity where id=$bid");   
     }
-
+    echo "uid: ". $uid;
     $conn->query("DELETE FROM cart where uid=$uid");
     $url = "/bags_store/invoice.php?order_id=".urlencode($order_id);
     header("location: $url");
 ?>
+

@@ -1,11 +1,11 @@
-
 <?php
-    session_start();
+session_start();
 
-    if(!isset($_SESSION["username"]) || !isset($_SESSION["uid"]) || !isset($_SESSION["role"]))
-        header("location: index.php");
+if (!isset($_SESSION["username"]) || !isset($_SESSION["uid"]) || !isset($_SESSION["role"]))
+    header("location: index.php");
 
-    if($_SESSION["role"]!=="admin") header("location: index.php");
+if ($_SESSION["role"] !== "admin")
+    header("location: index.php");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,23 +18,26 @@
 </head>
 
 <body>
-<?php
-            include("./components/adminNavbar.php");
-        ?>
+    <?php
+    include("./components/adminNavbar.php");
+    ?>
 
-        
+
     <div class="px-32 py-10 space-y-5">
-        
+
         <div class="flex w-full">
             <?php
 
-                include("./components/adminSidebar.php");
+            include("./components/adminSidebar.php");
+            ?>
+
+            <div>
+                <?php
+                if (isset($_GET["message"]))
+                    echo $_GET["message"];
                 ?>
 
-                <div>
-
-
-                </div>
+            </div>
         </div>
     </div>
 </body>

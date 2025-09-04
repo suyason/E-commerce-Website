@@ -5,9 +5,13 @@ include ("config.php");
 if (!isset($_GET["order_id"]))
     header("location: index.php");
 
-$order_id = $_GET["order_id"];
 
-$order = $conn->query("SELECT * FROM orders INNER JOIN users ON orders.uid=users.id WHERE orders.id=$order_id ORDER BY createdDate DESC LIMIT 1");
+if(session_status() !== PHP_SESSION_ACTIVE) session_start();
+$order_id = $_GET["order_id"];
+// echo "Order Id:".$order_id;
+$uid = $_SESSION["uid"];
+
+$order = $conn->query("SELECT * FROM orders INNER JOIN users ON orders.uid=users.id WHERE orders.id=$order_id and users.id=$uid ORDER BY createdDate DESC LIMIT 1");
 if ($order->num_rows == 0)
     header("location : index.php");
 
@@ -86,7 +90,7 @@ $order_row = $order->fetch_assoc();
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
                             <?php
-                            $order_items = $conn->query("SELECT *,order_product.quantity as item_quantity FROM order_product INNER JOIN products ON order_product.bid=products.id join product_name_price pnp on pnp.id=products.id where oid=$order_id ") or die("" . $conn->error);
+                            $order_items = $conn->query("SELECT *,order_product.quantity as item_quantity FROM order_product INNER JOIN products ON order_product.bid=products.id join product_name_price pnp on pnp.id=products.id where oid=$order_id") or die("" . $conn->error);
                             $total = 0;
                             while ($row = $order_items->fetch_assoc()) {
                                 $cost = $row["item_quantity"]*$row["price"];

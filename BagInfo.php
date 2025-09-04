@@ -1,5 +1,6 @@
 <?php
 include ("config.php");
+require "recommend.php";
 // Check if a specific parameter exists
 if (isset($_GET['id'])) {
     // Retrieve the value of the parameter
@@ -59,6 +60,11 @@ if (isset($_GET['id'])) {
                             add to cart
                         </button>
                     </form>
+                </div>
+                <div>
+                    <?php
+recommend($_GET["id"]);
+?>
                 </div>
 
                 <script>
